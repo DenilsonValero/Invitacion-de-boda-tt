@@ -7,23 +7,18 @@ const security = require("helmet")
 
 const logger = morgan("Dev")
 
-const limit = ratelimit({
+/* const limit = ratelimit({
     windowMs: 15 * 60 * 1000, 
     max: 100, 
     standardHeaders: true, 
     legacyHeaders: false, 
+}); */
+
+const limit = ratelimit({   
+    windowMs: 10 * 1000, // 10 seconds
+    max: 3, // Limit each IP to 10 requests per `window` (here, per 10 seconds)
+    message: "muchas peticiones",
 });
 
-cors({
-    origin: process.env.FRONTEND_URL,
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    credentials: true,
-});
 
-
-module.exports = {
-    logger,
-    limit,
-    cors,
-    compress
-}
+module.exports = logger
