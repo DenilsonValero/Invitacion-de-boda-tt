@@ -19,8 +19,7 @@ App.use('/health', routertest);
 App.use(security());
 App.use(cors({ origin: process.env.FRONT_URL }));
 App.use(compress());
-/* App.use(ratelimit({ windowMs: 15 * 60 * 1000, max: 100 })); */
-App.use(ratelimit({ windowMs: 15 * 1000, max: 3 }));
+App.use(ratelimit({ windowMs: 15 * 60 * 1000, max: 100 }));
 App.use(express.json());
 
 App.get('/', (req, res) => {
