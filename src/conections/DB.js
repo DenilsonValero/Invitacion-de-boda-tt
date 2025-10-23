@@ -5,7 +5,7 @@ const conexion= db.createConnection({
     host: process.env.DB_HOST ||'localhost',
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASS || 'Denigvm10',
-    database: process.env.DB_NAME ||'invitacion_boda'
+    database: process.env.DB_NAME ||'wedding-invitation-tt'
 }); 
 
 conexion.connect((err)=>{
